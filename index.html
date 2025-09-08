@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Conversor: Spotify → YouTube Music (UI)</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="app-head">
+        <div class="logo">S→Y</div>
+        <div>
+          <h1>Conversor de playlist — Spotify → YouTube Music</h1>
+          <p>
+            Interface mockup. Cole a URL da playlist do Spotify, preview das
+            músicas e converta para o YouTube Music.
+          </p>
+        </div>
+      </header>
+
+      <aside class="card left">
+        <div>
+          <label class="small">URL da playlist (Spotify)</label>
+          <div class="input-row" style="margin-top: 8px">
+            <input
+              id="spotifyUrl"
+              type="text"
+              placeholder="Cole a URL da playlist: https://open.spotify.com/playlist/xxxxxxxx"
+            />
+            <button id="fetchBtn" class="btn">Buscar</button>
+          </div>
+          <div class="small" style="margin-top: 8px">ou</div>
+          <div style="margin-top: 8px" class="dropzone" id="dropzone">
+            Arraste um arquivo .json (exportado) aqui
+          </div>
+        </div>
+
+        <div style="margin-top: 6px">
+          <div class="small">Autenticação</div>
+          <div class="auth-buttons" style="margin-top: 8px">
+            <button class="ghost" id="spotifyAuth">Conectar Spotify</button>
+            <button class="ghost" id="ytAuth">Conectar YouTube</button>
+          </div>
+        </div>
+
+        <div style="margin-top: 12px">
+          <div class="small">Opções</div>
+          <div class="options" style="margin-top: 8px">
+            <div class="option">
+              <input type="checkbox" id="createPlaylist" checked />
+              <label for="createPlaylist">Criar playlist no YT Music</label>
+            </div>
+            <div class="option">
+              <input type="checkbox" id="skipLocal" />
+              <label for="skipLocal">Ignorar faixas não encontradas</label>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 12px">
+          <button id="convertBtn" class="btn">Converter</button>
+          <button id="clearBtn" class="ghost" style="margin-left: 8px">
+            Limpar
+          </button>
+        </div>
+      </aside>
+
+      <main class="card right">
+        <div class="small">Preview das faixas</div>
+        <div class="tracks" id="tracksList">
+          <!-- Itens de track gerados pelo JS -->
+        </div>
+
+        <div class="footer-actions">
+          <div class="status" id="statusText">Nenhuma ação realizada</div>
+          <div style="width: 380px">
+            <div class="progress"><i id="progressBar"></i></div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
